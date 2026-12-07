@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完美传媒在线播放 - 高清影视点播与原创内容平台</title>
+<meta name="description" content="完美传媒在线播放提供高清影视点播、原创短剧与综艺直播体验，完美传媒以稳定流畅的在线播放服务陪伴每一次观影时光。">
+<meta name="keywords" content="完美传媒在线播放,高清影视点播,原创短剧,在线观看,影视平台">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="canonical" href="https://www.wanmeimedia.example/">
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2f6f9f;
+  --accent:#e0574a;
+  --accent-soft:#f7e3df;
+  --ink:#1c2530;
+  --muted:#5b6874;
+  --line:#e2e8ee;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,58,95,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);outline:none;}
+ul{list-style:none;}
+h1,h2,h3{line-height:1.35;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;gap:1.2rem;
+  padding:.7rem 1.1rem;
+}
+.logo{
+  font-weight:800;font-size:1.1rem;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;
+}
+.main-nav{margin-left:auto;}
+.main-nav ul{display:flex;gap:.4rem;flex-wrap:wrap;}
+.main-nav a{
+  display:inline-block;padding:.4rem .7rem;border-radius:9px;
+  color:var(--muted);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand);}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;
+  border:none;border-radius:9px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 380px at 85% -10%,rgba(224,87,74,.20),transparent 60%),
+    linear-gradient(140deg,#17304e,#274a70 55%,#2f6f9f);
+  color:#eaf2f9;
+  padding:3.4rem 1.1rem 3rem;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4vw,2.65rem);
+  letter-spacing:.5px;margin-bottom:.9rem;
+}
+.hero h1 span{color:#ffd0c7;}
+.hero p{color:#cadbea;max-width:34rem;margin-bottom:1.4rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;border-radius:11px;padding:.7rem 1.25rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn:focus-visible{outline:2px solid #ffd0c7;outline-offset:3px;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#c9473b;transform:translateY(-2px);box-shadow:0 10px 20px rgba(224,87,74,.35);}
+.btn-ghost{background:rgba(255,255,255,.10);color:#eaf2f9;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.hero-art{
+  border-radius:18px;overflow:hidden;box-shadow:0 20px 46px rgba(6,20,36,.45);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-art figcaption{
+  background:rgba(8,22,38,.88);color:#bcd2e6;font-size:.82rem;
+  padding:.55rem .85rem;
+}
+
+/* Section basic */
+section{padding:3.2rem 1.1rem;}
+.wrap{max-width:1180px;margin:0 auto;}
+.sec-head{margin-bottom:1.8rem;max-width:46rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand-2);background:#e4eef7;border-radius:999px;padding:.2rem .75rem;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);color:var(--brand);}
+.sec-head p{color:var(--muted);margin-top:.55rem;}
+
+/* Search & filter */
+.toolbar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;
+  margin-bottom:1.5rem;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:.85rem 1rem;box-shadow:var(--shadow);
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:10px;
+  padding:.55rem .8rem;font-size:.95rem;color:var(--ink);background:#fbfdff;
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,111,159,.15);}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.32rem .85rem;font-size:.85rem;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(31,58,95,.14);}
+.card-media{position:relative;background:#dfe8f0;}
+.card-media img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(31,58,95,.9);color:#fff;
+  font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:7px;
+}
+.tag.hot{background:var(--accent);}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.card-body h3{font-size:1.02rem;color:var(--brand);margin-bottom:.4rem;}
+.card-body p{font-size:.9rem;color:var(--muted);flex:1;}
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:.9rem;font-size:.82rem;color:var(--muted);gap:.5rem;flex-wrap:wrap;
+}
+.like-btn{
+  border:none;background:#eef4f9;color:var(--brand-2);border-radius:8px;
+  padding:.25rem .6rem;font-size:.82rem;cursor:pointer;transition:all .18s;font-weight:600;
+}
+.like-btn:hover{background:var(--accent-soft);color:var(--accent);}
+.like-btn.liked{background:var(--accent);color:#fff;}
+.fav-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;
+  padding:.25rem .6rem;font-size:.82rem;cursor:pointer;transition:all .18s;
+}
+.fav-btn.faved{background:#fff3d9;border-color:#e8b93c;color:#8a6412;}
+.no-result{
+  grid-column:1/-1;text-align:center;color:var(--muted);
+  padding:2.5rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* Feature list */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.15rem;box-shadow:var(--shadow);transition:transform .2s;
+}
+.feature:hover{transform:translateY(-3px);}
+.feature .ic{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e4eef7,#d3e5f4);color:var(--brand);font-weight:800;
+  margin-bottom:.8rem;font-size:.95rem;
+}
+.feature h3{font-size:1rem;color:var(--brand);margin-bottom:.4rem;}
+.feature p{font-size:.9rem;color:var(--muted);}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem;}
+.news-list{display:flex;flex-direction:column;gap:1rem;}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.05rem 1.2rem;display:flex;gap:1rem;box-shadow:var(--shadow);transition:border-color .2s;
+}
+.news-item:hover{border-color:var(--brand-2);}
+.news-date{
+  flex:0 0 62px;text-align:center;background:#eef4f9;border-radius:10px;padding:.4rem .2rem;
+  color:var(--brand);font-weight:700;font-size:.8rem;line-height:1.3;height:fit-content;
+}
+.news-date strong{display:block;font-size:1.15rem;}
+.news-item h3{font-size:.98rem;color:var(--brand);margin-bottom:.25rem;}
+.news-item p{font-size:.88rem;color:var(--muted);}
+.side-box{
+  background:linear-gradient(150deg,#1f3a5f,#2f6f9f);color:#e6f0f8;
+  border-radius:var(--radius);padding:1.5rem 1.35rem;box-shadow:var(--shadow);
+}
+.side-box h3{font-size:1.05rem;margin-bottom:.7rem;color:#fff;}
+.side-box ul{display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;color:#cfe2f0;}
+.side-box li{padding-left:1.1rem;position:relative;}
+.side-box li::before{
+  content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);
+}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.8rem;max-width:52rem;}
+.faq{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.15rem;font-size:.98rem;font-weight:600;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.faq-q .mark{color:var(--accent);font-weight:700;transition:transform .2s;flex:0 0 auto;}
+.faq.open .mark{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;color:var(--muted);font-size:.92rem;
+}
+.faq.open .faq-a{max-height:340px;padding-bottom:1rem;}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#e0574a,#b8402f);
+  color:#fff;border-radius:18px;padding:2.4rem 1.6rem;text-align:center;
+  box-shadow:0 18px 40px rgba(184,64,47,.35);
+}
+.cta h2{color:#fff;margin-bottom:.6rem;}
+.cta p{color:#ffe1dc;max-width:38rem;margin:0 auto 1.4rem;}
+.cta .btn-primary{background:#fff;color:#b8402f;}
+.cta .btn-primary:hover{background:#ffeae6;color:#96311f;}
+
+/* Footer */
+.site-footer{background:#14263c;color:#a9c0d5;padding:2.6rem 1.1rem 1.6rem;font-size:.9rem;}
+.footer-grid{
+  max-width:1180px;margin:0 auto;display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem;
+}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+.site-footer li{margin-bottom:.4rem;}
+.site-footer a{color:#a9c0d5;}
+.site-footer a:hover{color:#ffd0c7;}
+.footer-bottom{
+  max-width:1180px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7f9ab2;
+}
+
+/* Toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%) translateY(20px);
+  background:#14263c;color:#fff;padding:.6rem 1.1rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:90;
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:44px;height:44px;border-radius:12px;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(31,58,95,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2);}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem;}
+  .hero-art{max-width:640px;}
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .news-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(31,58,95,.10);
+    display:none;padding:.6rem .9rem 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{display:block;padding:.6rem .5rem;}
+  section{padding:2.4rem 1rem;}
+  .hero{padding:2.4rem 1rem 2.2rem;}
+  .grid{grid-template-columns:1fr;}
+  .feature-grid{grid-template-columns:1fr;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .footer-grid{grid-template-columns:1fr;}
+  .news-item{flex-direction:column;gap:.6rem;}
+  .news-date{flex:0 0 auto;width:74px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="完美传媒在线播放首页">
+      <span class="logo-mark">完</span>
+      完美传媒<span style="font-weight:400;font-size:.78rem;color:var(--muted);">在线播放</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#library">片库精选</a></li>
+        <li><a href="#service">播放体验</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <h1 id="heroTitle">完美传媒在线播放</h1>
+        <p>从城市夜色里的都市剧，到深夜档的纪录片与短剧，完美传媒在线播放以稳定、清晰、流畅的播放体验，把值得反复回看的故事装进每一块屏幕。打开页面即点即播，无需下载多余插件。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">立即进入片库</a>
+          <a class="btn btn-ghost" href="#service">了解播放体验</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=70" alt="完美传媒在线播放平台首页播放界面与影视内容展示" width="900" height="506" loading="eager">
+        <figcaption>高清在线播放界面示意 · 完美传媒内容中心</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="library" aria-labelledby="libTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">片库精选</span>
+        <h2 id="libTitle">按心情选一部，打开就能看</h2>
+        <p>完美传媒在线播放的片库按题材与人群做了细致分组。无论你想找一部适合周末的合家欢剧集，还是想在通勤路上刷几集原创短剧，都可以通过下方筛选快速定位。输入片名、主创或题材关键词，列表会即时响应。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute;left:-9999px;">搜索片库内容</label>
+          <input id="searchInput" type="search" placeholder="搜索片名、题材或主创，如「都市」「短剧」" autocomplete="off">
+          <button class="btn btn-primary" id="searchBtn" type="button">搜索</button>
+        </div>
+        <div class="chips" id="chipGroup" role="group" aria-label="题材筛选">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="剧集" type="button">剧集</button>
+          <button class="chip" data-cat="短剧" type="button">短剧</button>
+          <button class="chip" data-cat="纪录片" type="button">纪录片</button>
+          <button class="chip" data-cat="综艺" type="button">综艺</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="剧集" data-keywords="都市 情感 职场 长剧 夜色">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=640&q=70" alt="都市情感剧《夜色正浓》在完美传媒在线播放的剧照" width="640" height="360" loading="lazy">
+            <span class="tag hot">热播</span>
+          </div>
+          <div class="card-body">
+            <h3>夜色正浓</h3>
+            <p>一部关于城市夜归人的都市情感剧。故事从一间不打烊的书店开始，三位主角在生活与工作的缝隙里，重新学会表达。共 32 集，节奏沉稳，适合夜晚连看。</p>
+            <div class="card-meta">
+              <span>剧集 · 32 集 · 高清</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="1286">♡ <span>1286</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="短剧" data-keywords="短剧 反转 悬疑 通勤 竖屏">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=640&q=70" alt="悬疑短剧《第七封信》的在线播放海报与胶片元素" width="640" height="360" loading="lazy">
+            <span class="tag">短剧</span>
+          </div>
+          <div class="card-body">
+            <h3>第七封信</h3>
+            <p>每集 8 分钟，讲述一位编辑在旧书里发现匿名来信的悬疑短剧。结构精巧，反转克制，通勤时间刚好刷完一集，适合喜欢推理轻叙事的观众。</p>
+            <div class="card-meta">
+              <span>短剧 · 24 集 · 竖屏适配</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="942">♡ <span>942</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="纪录片" data-keywords="纪录片 城市 人文 匠人 口述">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=640&q=70" alt="人文纪录片《街巷手艺人》记录城市匠人生活的画面" width="640" height="360" loading="lazy">
+            <span class="tag">新上线</span>
+          </div>
+          <div class="card-body">
+            <h3>街巷手艺人</h3>
+            <p>六集人文纪录片，走访老城区的修表匠、裱画师与裁缝铺。镜头不急着讲道理，只是把人声、工具声与街坊寒暄留在画面里，适合慢节奏观看。</p>
+            <div class="card-meta">
+              <span>纪录片 · 6 集 · 超清</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="613">♡ <span>613</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="综艺" data-keywords="综艺 访谈 音乐 现场 直播">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=640&q=70" alt="音乐访谈综艺《深夜现场》舞台灯光与乐手演奏场景" width="640" height="360" loading="lazy">
+            <span class="tag hot">直播</span>
+          </div>
+          <div class="card-body">
+            <h3>深夜现场</h3>
+            <p>音乐人访谈加现场演出的小型综艺。一集一位嘉宾，聊创作也聊生活。支持在线播放与直播回看，声画同步经过专门调校，适合戴耳机慢慢听。</p>
+            <div class="card-meta">
+              <span>综艺 · 周更 · 立体声</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="1534">♡ <span>1534</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="剧集" data-keywords="剧集 家庭 治愈 成长 三代">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=640&q=70" alt="家庭治愈剧《周末的餐桌》一家人围坐用餐的温馨画面" width="640" height="360" loading="lazy">
+            <span class="tag">口碑</span>
+          </div>
+          <div class="card-body">
+            <h3>周末的餐桌</h3>
+            <p>围绕一张餐桌讲三代人的家庭治愈剧。每集围绕一道家常菜展开，冲突不大却余味很长。适合与家人一起在线播放，边看边聊自己的故事。</p>
+            <div class="card-meta">
+              <span>剧集 · 20 集 · 高清</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="1108">♡ <span>1108</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="短剧" data-keywords="短剧 喜剧 轻喜 合租 都市">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=640&q=70" alt="都市轻喜短剧《合租守则》的在线播放画面与家居场景" width="640" height="360" loading="lazy">
+            <span class="tag">轻喜</span>
+          </div>
+          <div class="card-body">
+            <h3>合租守则</h3>
+            <p>三位性格迥异的年轻人合租一套老房子，从抢卫生间到共度深夜停电，日常里长出友情。全剧节奏轻快，适合下饭时在线播放。</p>
+            <div class="card-meta">
+              <span>短剧 · 18 集 · 竖屏适配</span>
+              <span>
+                <button class="like-btn" type="button" data-likes="876">♡ <span>876</span></button>
+                <button class="fav-btn" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="resultHint" style="margin-top:1rem;font-size:.85rem;color:var(--muted);" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section id="service" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">播放体验</span>
+        <h2 id="svcTitle">在线播放，稳、清、顺手</h2>
+        <p>完美传媒在线播放把播放器当成产品来做：起播更快、拖动更跟手、声音更均衡。下面几项能力，是不少观众选择长期留在平台的原因。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ic">秒</div>
+          <h3>快速起播</h3>
+          <p>预加载与自适应码率结合，弱网环境下优先保证首帧速度，点开之后不必久等加载转圈。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">清</div>
+          <h3>多档清晰度</h3>
+          <p>从流畅到超清多档可选，切换时不打断播放进度。移动端默认按网络状况给出推荐档位。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">记</div>
+          <h3>进度记忆</h3>
+          <p>看到一半关掉页面，下次打开自动续播。跨设备登录后，观看记录与收藏列表同步更新。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">适</div>
+          <h3>大屏小屏都适配</h3>
+          <p>页面与播放器均按响应式设计，手机、平板、桌面浏览器都能获得舒展的观看布局。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">行业资讯</span>
+        <h2 id="newsTitle">内容动态与平台观察</h2>
+        <p>在线播放正在从「能看」走向「看得舒服」。以下是完美传媒近期的内容更新与观察笔记。</p>
+      </div>
+      <div class="news-grid">
+        <div class="news-list">
+          <article class="news-item">
+            <div class="news-date"><strong>12</strong>月 01</div>
+            <div>
+              <h3>冬季片单上线，都市与治愈题材成观看主力</h3>
+              <p>完美传媒在线播放本周更新冬季片单，新增都市情感剧与家庭治愈剧共十余部。数据显示，晚间时段在线播放时长环比上升，短剧在通勤时段表现亮眼。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><strong>11</strong>月 24</div>
+            <div>
+              <h3>播放器更新：拖动进度与清晰度切换更顺滑</h3>
+              <p>本次更新优化了进度条拖动的响应逻辑，并让清晰度切换不再重新缓冲。在线播放过程中调整音量或全屏，也不会打断当前画面。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><strong>11</strong>月 15</div>
+            <div>
+              <h3>原创短剧扶持计划公布第二批入选名单</h3>
+              <p>完美传媒公布原创短剧扶持计划第二批入选作品，题材覆盖轻喜、悬疑与城市生活。入选作品将在制作完成后陆续上线在线播放专区。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date"><strong>11</strong>月 06</div>
+            <div>
+              <h3>纪录片单元推出「街巷」专题，聚焦城市手艺</h3>
+              <p>专题收录多部人文纪录片，记录修表、裱画、裁缝等手艺人的日常。观众可在片库按「纪录片」标签筛选，并收藏到自己的观看列表。</p>
+            </div>
+          </article>
+        </div>
+        <aside class="side-box" aria-labelledby="sideTitle">
+          <h3 id="sideTitle">近期观看热度</h3>
+          <ul>
+            <li>都市情感剧集在 20:00—23:00 时段观看集中</li>
+            <li>8 分钟左右的短剧完成率普遍高于长内容</li>
+            <li>纪录片观众更偏好超清档位与耳机观看</li>
+            <li>手机端在线播放占比持续上升，竖屏适配受关注</li>
+            <li>收藏与追更功能使用率较上月有所提升</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于在线播放，你可能想问</h2>
+        <p>点击问题即可展开答案。若仍未解决，欢迎通过页面底部的联系方式与我们沟通。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>在线播放需要安装插件吗？</span><span class="mark">+</span>
+          </button>
+          <div class="faq-a"><p>不需要。完美传媒在线播放基于网页播放器实现，使用主流浏览器打开即可观看，无需额外下载插件。若遇到画面异常，可先尝试刷新页面或切换浏览器。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么有时起播较慢？</span><span class="mark">+</span>
+          </button>
+          <div class="faq-a"><p>起播速度与当前网络状况相关。平台会根据带宽自动匹配码率，网络波动时优先保证画面连续。建议在网络稳定环境下观看，或在播放器中手动选择较低清晰度档位。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>观看记录与收藏会保存吗？</span><span class="mark">+</span>
+          </button>
+          <div class="faq-a"><p>会。登录后，观看进度与收藏列表会保存在账户中，换设备登录可继续上次进度。未登录状态下，部分记录仅保存在当前浏览器本地。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>短剧为什么适合竖屏观看？</span><span class="mark">+</span>
+          </button>
+          <div class="faq-a"><p>部分原创短剧在拍摄时即按竖屏构图设计，平台在移动端会自动适配画面比例。你也可以在全屏播放时手动切换显示模式，选择更适合自己的观看方式。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>如何把喜欢的剧集分享给朋友？</span><span class="mark">+</span>
+          </button>
+          <div class="faq-a"><p>在剧集详情页点击分享按钮即可生成链接，复制后发送给朋友。对方打开链接即可进入对应的在线播放页面，无需额外注册即可预览内容信息。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">把想看的，留在完美传媒在线播放</h2>
+        <p>收藏喜欢的剧集、记录看到一半的进度，下一次打开时，故事还在原来的位置等你。也欢迎把你的观看建议告诉我们，帮助片库变得更好。</p>
+        <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#library">返回片库挑选</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5);color:#fff;">复制本站链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>完美传媒在线播放</h3>
+      <p>专注高清影视点播与原创内容呈现，用稳定的在线播放体验，陪你把每一个夜晚看完。</p>
+    </div>
+    <div>
+      <h3>快速入口</h3>
+      <ul>
+        <li><a href="#library">片库精选</a></li>
+        <li><a href="#service">播放体验</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>内容分区</h3>
+      <ul>
+        <li><a href="#library">都市剧集</a></li>
+        <li><a href="#library">原创短剧</a></li>
+        <li><a href="#library">人文纪录片</a></li>
+        <li><a href="#library">音乐综艺</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系与说明</h3>
+      <ul>
+        <li>内容合作：content@wanmei.example</li>
+        <li>用户反馈：support@wanmei.example</li>
+        <li>服务时间：每日 09:00—22:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 完美传媒在线播放 · 本站内容为展示演示用途</span>
+    <span>高清点播 · 原创短剧 · 人文纪录片</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "完美传媒在线播放",
+  "url": "https://www.wanmeimedia.example/",
+  "description": "完美传媒在线播放提供高清影视点播、原创短剧与纪录片内容，支持多端观看与进度记忆。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "完美传媒",
+    "url": "https://www.wanmeimedia.example/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var chips=document.querySelectorAll('#chipGroup .chip');
+  var cards=document.querySelectorAll('#cardGrid .card');
+  var hint=document.getElementById('resultHint');
+  var activeCat='all';
+  var noResult=document.createElement('div');
+  noResult.className='no-result';
+  noResult.textContent='没有找到匹配的内容，换个关键词或切换题材试试。';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var text=(card.textContent+' '+(card.getAttribute('data-keywords')||'')).toLowerCase();
+      var matchCat=(activeCat==='all'||cat===activeCat);
+      var matchText=(q===''||text.indexOf(q)>-1);
+      var show=matchCat&&matchText;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    document.querySelectorAll('#cardGrid .no-result').forEach(function(n){n.remove();});
+    if(visible===0){
+      document.getElementById('cardGrid').appendChild(noResult);
+      hint.textContent='共 0 部内容';
+    }else{
+      hint.textContent='当前显示 '+visible+' 部内容'+(q?'，关键词「'+q+'」':'')+(activeCat!=='all'?'，题材「'+activeCat+'」':'');
+    }
+  }
+
+  searchBtn.addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeCat=chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base=parseInt(btn.getAttribute('data-likes'),10)||0;
+    var count=base;
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      count=liked?count+1:count-1;
+      btn.innerHTML=(liked?'♥':'♡')+' <span>'+count+'</span>';
+      showToast(liked?'已点赞，稍后会为你推荐同类内容':'已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var faved=btn.classList.toggle('faved');
+      btn.textContent=faved?'★ 已收藏':'☆ 收藏';
+      showToast(faved?'已加入收藏列表，下次可在个人页查看':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){showToast('链接已复制，可分享给朋友');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+                                          </html>
